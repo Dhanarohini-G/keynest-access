@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Access granted{% endblock %}
+{% block main %}
+<div class="gate granted">
+  <span class="gate-led"></span>
+  <h1>Server room unlocked</h1>
+  <p class="lede">Staff badge accepted. Signature valid. Welcome in, {{ payload.get('name', 'staff') }}.</p>
+  <div class="flag"><p class="label">Door log — access token</p><code>{{ flag }}</code></div>
+</div>
+{% endblock %}

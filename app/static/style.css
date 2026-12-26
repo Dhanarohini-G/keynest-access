@@ -1,0 +1,91 @@
+@font-face{font-family:"Space Grotesk";src:url(fonts/space-grotesk.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Space Mono";src:url(fonts/space-mono.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Space Mono";src:url(fonts/space-mono-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  --bg:#0a0e0f;--panel:#111719;--panel-2:#0e1416;--line:#20292c;--line-2:#2d3a3e;
+  --ink:#e9efee;--mute:#7e8d8f;--teal:#27e0bf;--teal-dim:#13433c;
+  --violet:#8b7cff;--amber:#e0a93b;
+  --sans:"Space Grotesk",system-ui,sans-serif;--mono:"Space Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:400 .95rem/1.55 var(--sans);
+  background-image:radial-gradient(60rem 40rem at 80% -10%,#0f1a1b 0,transparent 60%)}
+h1,h2,p{margin:0}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:.2em}
+strong{color:var(--ink);font-weight:500}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  padding:.9rem clamp(1rem,4vw,2.5rem);border-bottom:1px solid var(--line);background:#0b1012}
+.brand{display:flex;align-items:center;gap:.6rem;color:var(--ink);font-weight:700;font-size:1.05rem;letter-spacing:.01em}
+.brand span{color:var(--mute);font-weight:400;font-size:.72rem;text-transform:uppercase;letter-spacing:.22em;
+  border-left:1px solid var(--line-2);padding-left:.6rem;margin-left:.1rem}
+.topbar nav{display:flex;gap:1.4rem;font-size:.9rem}
+.topbar nav a{color:var(--mute)}
+.topbar nav a:hover{color:var(--ink);text-decoration:none}
+.topbar nav a[aria-current]{color:var(--teal)}
+
+main{max-width:1060px;margin:0 auto;padding:clamp(1.6rem,4vw,3rem) clamp(1rem,4vw,2.5rem) 4rem}
+
+.split{display:grid;grid-template-columns:minmax(0,22rem) 1fr;gap:clamp(1.5rem,4vw,3.2rem);align-items:center}
+h1{font-size:clamp(1.7rem,4vw,2.3rem);font-weight:600;line-height:1.05;letter-spacing:-.01em}
+.lede{margin-top:.9rem;color:var(--mute);max-width:46ch;font-size:1.02rem}
+.lede strong{color:var(--teal)}
+.go{display:inline-block;margin-top:1.4rem;padding:.7rem 1.2rem;border:1px solid var(--line-2);border-radius:8px;
+  color:var(--ink);font-weight:500}
+.go:hover{border-color:var(--teal);color:var(--teal);text-decoration:none}
+
+/* The access card: a real badge, colour-coded by tier. */
+.card{position:relative;aspect-ratio:1.586;border-radius:16px;padding:1.3rem 1.4rem;overflow:hidden;
+  color:#d9ecea;background:linear-gradient(150deg,#16201f,#0d1314);border:1px solid var(--line-2);
+  box-shadow:0 18px 40px -22px #000,inset 0 1px 0 #ffffff12;display:flex;flex-direction:column}
+.card::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(18rem 10rem at 115% -20%,var(--accent,#27e0bf33),transparent 60%);pointer-events:none}
+.card.tier-day-pass{--accent:#e0a93b}
+.card.tier-member{--accent:#8b7cff}
+.card.tier-staff{--accent:#27e0bf}
+.card.tier-unknown{--accent:#64757a}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start}
+.card-org{font-weight:700;letter-spacing:.02em}
+.chip{width:46px;height:36px;color:var(--accent,#27e0bf)}
+.card-tier{margin-top:1.1rem;font:700 .72rem/1 var(--mono);text-transform:uppercase;letter-spacing:.28em;color:var(--accent)}
+.card-name{font-size:1.5rem;font-weight:500;line-height:1.1;margin-top:.25rem}
+.card-meta{display:flex;gap:1.6rem;margin:auto 0 0}
+.card-meta dt{font-size:.62rem;text-transform:uppercase;letter-spacing:.14em;color:#8ba3a0;margin:0}
+.card-meta dd{margin:.15rem 0 0;font:400 .78rem/1.2 var(--mono);color:#cfe6e3;word-break:break-all}
+.card-strip{display:flex;align-items:center;gap:.5rem;margin-top:1rem;padding-top:.8rem;border-top:1px solid #ffffff14;
+  font-size:.72rem;color:#8ba3a0;letter-spacing:.02em}
+.led{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+
+h2{font-size:1.15rem;font-weight:600}
+.muted{color:var(--mute);margin-top:.4rem;max-width:60ch}
+.label{font:700 .64rem/1 var(--mono);text-transform:uppercase;letter-spacing:.2em;color:var(--mute);margin:0 0 .5rem}
+
+/* Access points: which doors this badge opens, by tier. */
+.doors{margin-top:clamp(2.5rem,6vw,4rem);border-top:1px solid var(--line);padding-top:2rem}
+.doorlist{list-style:none;margin:1.3rem 0 0;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.doorlist li{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1rem;
+  padding:.95rem 1.2rem;background:var(--panel-2)}
+.doorlist li+li{border-top:1px solid var(--line)}
+.door-dot{width:9px;height:9px;border-radius:50%}
+.is-open .door-dot{background:var(--teal);box-shadow:0 0 9px var(--teal)}
+.is-locked .door-dot{background:#3a474a}
+.door-main{display:flex;flex-direction:column;gap:.1rem;min-width:0}
+.door-main b{font-weight:500}
+.door-main i{font-style:normal;font-size:.82rem;color:var(--mute)}
+.door-state{font:400 .74rem/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
+.is-open .door-state{color:var(--teal)}
+.is-locked .door-state{color:var(--mute)}
+.is-locked b{color:var(--mute)}
+
+.gate{max-width:40rem;margin-top:2rem}
+.gate-led{display:inline-block;width:12px;height:12px;border-radius:50%;margin-bottom:1rem}
+.denied .gate-led{background:#e0563b;box-shadow:0 0 14px #e0563b}
+.granted .gate-led{background:var(--teal);box-shadow:0 0 14px var(--teal)}
+.flag{margin-top:1.8rem;background:var(--panel-2);border:1px solid var(--teal-dim);border-radius:12px;padding:1.2rem 1.3rem}
+.flag code{display:block;margin-top:.2rem;font:700 1.1rem/1.4 var(--mono);color:var(--teal);word-break:break-all}
+
+@media (max-width:720px){
+  .split{grid-template-columns:1fr}
+  .split-card{max-width:22rem}
+}

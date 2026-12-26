@@ -1,0 +1,15 @@
+<div class="card tier-{{ payload.get('tier','unknown') }}">
+  <div class="card-top">
+    <span class="card-org">KeyNest</span>
+    <svg class="chip" viewBox="0 0 44 34" aria-hidden="true">
+      <rect x="1" y="1" width="42" height="32" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M1 12h11M1 22h11M43 12H32M43 22H32M15 1v7M29 1v7M15 33v-7M29 33v-7M15 8h14v18H15z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    </svg>
+  </div>
+  <p class="card-tier">{{ tier_name }}</p>
+  <p class="card-name">{{ payload.get('name', '—') }}</p>
+  <dl class="card-meta">
+    <div><dt>Holder ID</dt><dd>{{ payload.get('sub', '—') }}</dd></div>
+  </dl>
+  <div class="card-strip"><span class="led"></span>Tap at any door reader</div>
+</div>

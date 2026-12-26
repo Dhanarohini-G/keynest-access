@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}My badge{% endblock %}
+{% block main %}
+<section class="split">
+  <div class="split-card">{% include "_card.html" %}</div>
+  <div class="split-info">
+    <h1>Your access badge</h1>
+    <p class="lede">Every visitor gets a <strong>{{ tier_name }}</strong> badge on arrival. It opens the front door and the lounge. The server room needs a <strong>Staff</strong> badge.</p>
+    <a class="go" href="{{ url_for('server_room') }}">Try the server-room door →</a>
+  </div>
+</section>
+
+<section class="doors">
+  <h2>Where your badge opens</h2>
+  <p class="muted">Readers check your badge tier at each door. Doors above your tier stay locked.</p>
+  <ul class="doorlist">
+    {% for door in doors %}
+    <li class="{{ 'is-open' if door.open else 'is-locked' }}">
+      <span class="door-dot" aria-hidden="true"></span>
+      <span class="door-main"><b>{{ door.name }}</b><i>{{ door.where }}</i></span>
+      <span class="door-state">{{ 'Open' if door.open else 'Locked · ' + door.needs }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

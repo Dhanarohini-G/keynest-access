@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Access denied{% endblock %}
+{% block main %}
+<div class="gate denied">
+  <span class="gate-led"></span>
+  <h1>Door locked</h1>
+  <p class="lede">The server room reader checked your badge and read tier <strong>{{ tier_name }}</strong>. This door opens for <strong>Staff</strong> only.</p>
+  <p class="muted">A valid badge isn’t enough — the reader looks at the tier inside it. <a href="{{ url_for('dashboard') }}">Back to my badge</a></p>
+</div>
+{% endblock %}
